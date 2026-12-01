@@ -44,8 +44,8 @@ function analyticsBlock() {
     '<script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>',
     '<script defer src="/_vercel/insights/script.js"></script>',
   ];
-  // Google Analytics (GA4) — injected when NEXT_PUBLIC_GA_ID is set
-  const gaId = process.env.NEXT_PUBLIC_GA_ID || process.env.GA_ID;
+  // Google Analytics (GA4) — env var overrides the hardcoded default
+  const gaId = process.env.NEXT_PUBLIC_GA_ID || process.env.GA_ID || 'G-VS8Z7VW605';
   if (gaId && /^G-/.test(gaId)) {
     parts.push(`<script async src="https://www.googletagmanager.com/gtag/js?id=${gaId}"></script>`);
     parts.push(`<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${gaId}');</script>`);
