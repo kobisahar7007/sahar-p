@@ -112,7 +112,11 @@
           v.dataset.saharUserPaused = v.paused ? '1' : '';
           sync();
         });
+        // Show the button only once the video actually starts (Elementor
+        // doesn't load background videos on every screen size).
+        b.hidden = !(v.currentSrc && !v.paused);
         v.addEventListener('play', function () {
+          b.hidden = false;
           if (v.dataset.saharUserPaused === '1' || reduce) v.pause();
           sync();
         });

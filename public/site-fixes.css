@@ -125,7 +125,8 @@ main:focus { outline: none; }
 }
 .sahar-doc h1 { font-size: 36px; line-height: 1.25; margin: 0 0 24px; color: #fff; }
 .sahar-doc h2 { font-size: 24px; line-height: 1.3; margin: 32px 0 12px; color: #fff; }
-.sahar-doc p, .sahar-doc li { color: #f1f1f1; }
+.sahar-doc p, .sahar-doc li { color: #f1f1f1; font-weight: 400; }
+.sahar-doc h1, .sahar-doc h2 { font-weight: 700; }
 .sahar-doc ul { padding-inline-start: 1.4em; }
 .sahar-doc a { color: #fff; text-decoration: underline; }
 .sahar-doc .sahar-updated { color: #cfcfcf; font-size: 16px; }
