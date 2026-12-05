@@ -140,3 +140,36 @@ main:focus { outline: none; }
   border-radius: 4px;
   font-weight: 700;
 }
+
+/* Larger body text across the site. max(…, 1em) keeps text that is already larger as is. */
+.elementor-widget-text-editor > .elementor-widget-container,
+.elementor-widget-text-editor p,
+.elementor-widget-text-editor li,
+.elementor-widget-theme-post-content p,
+.elementor-widget-theme-post-content li,
+.elementor-image-box-description,
+.elementor-icon-box-description,
+.sahar-seo p {
+  font-size: max(18px, 1em) !important;
+  line-height: 1.65 !important;
+}
+.elementor-icon-list-text {
+  font-size: max(17px, 1em) !important;
+}
+/* Pasted text with a small inline size (10–19px) inside text blocks */
+.elementor-widget-text-editor [style*="font-size: 1"][style*="px"],
+.elementor-widget-text-editor [style*="font-size:1"][style*="px"] {
+  font-size: max(17px, 1em) !important;
+}
+@media (max-width: 767px) {
+  .elementor-widget-text-editor > .elementor-widget-container,
+  .elementor-widget-text-editor p,
+  .elementor-widget-text-editor li,
+  .elementor-widget-theme-post-content p,
+  .elementor-widget-theme-post-content li,
+  .elementor-image-box-description,
+  .elementor-icon-box-description,
+  .sahar-seo p {
+    font-size: max(17px, 1em) !important;
+  }
+}
