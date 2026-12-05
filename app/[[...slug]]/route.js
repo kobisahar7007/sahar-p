@@ -1,6 +1,7 @@
 import { readFile } from 'fs/promises';
 import path from 'path';
 import { getPageSEO, getPageFile, getAllPaths } from '../../lib/cms.js';
+import { enhanceHtml } from '../../lib/enhance.js';
 
 const ROOT = process.cwd();
 const PAGES_DIR = path.join(ROOT, 'content', 'pages');
@@ -39,11 +40,9 @@ function seoBlock(seo = {}) {
 }
 
 function analyticsBlock() {
-  const parts = [
-    // Vercel Web Analytics (active once enabled in the Vercel dashboard)
-    '<script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>',
-    '<script defer src="/_vercel/insights/script.js"></script>',
-  ];
+  // Vercel Web Analytics was removed: it is not enabled for the project, so its
+  // script returned 404 on every page. GA4 covers analytics.
+  const parts = [];
   // Google Analytics (GA4) — env var overrides the hardcoded default
   const gaId = process.env.NEXT_PUBLIC_GA_ID || process.env.GA_ID || 'G-VS8Z7VW605';
   if (gaId && /^G-/.test(gaId)) {
@@ -90,14 +89,28 @@ export async function GET(_request, { params }) {
   const pathname = slug.length === 0 ? '/' : '/' + slug.join('/');
   const file = await getPageFile(pathname);
   if (!file) {
-    return new Response('Not Found', { status: 404 });
+    return notFound();
   }
   const seo = (await getPageSEO(pathname)) || {};
   const html = await readFile(path.join(PAGES_DIR, file), 'utf8');
-  return new Response(applySEO(html, seo), {
+  return new Response(applySEO(enhanceHtml(html, { title: seo.title }), seo), {
     headers: {
       'content-type': 'text/html; charset=utf-8',
       'cache-control': 'public, max-age=0, s-maxage=86400',
     },
   });
+}
+
+async function notFound() {
+  try {
+    const html = await readFile(path.join(PAGES_DIR, '_404.html'), 'utf8');
+    const page = applySEO(enhanceHtml(html, { title: 'הדף לא נמצא' }), { title: 'הדף לא נמצא – סהר פרסום' })
+      .replace(/<meta name='robots'[^>]*>/, '<meta name="robots" content="noindex">');
+    return new Response(page, {
+      status: 404,
+      headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'public, max-age=0, s-maxage=3600' },
+    });
+  } catch {
+    return new Response('Not Found', { status: 404 });
+  }
 }

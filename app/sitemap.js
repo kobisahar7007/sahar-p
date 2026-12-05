@@ -11,7 +11,6 @@ export default async function sitemap() {
   );
   return Object.keys(meta.pages || {}).map((p) => ({
     url: p === '/' ? BASE + '/' : BASE + p + '/',
-    lastModified: new Date(),
     changeFrequency: 'weekly',
     priority: p === '/' ? 1.0 : 0.7,
   }));
