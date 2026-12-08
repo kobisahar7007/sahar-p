@@ -15,19 +15,30 @@ div.spc{background:#fff}
 .spc-band .spc-sub{color:#d8d8d8;margin-bottom:0}
 .spc-logos{display:flex;align-items:center;justify-content:center;gap:42px;flex-wrap:wrap;margin:0 auto 34px}
 .spc-logos .spc-x{font-size:34px;color:var(--spc-yellow);font-weight:300;line-height:1}
-.spc-logo-spotcast{width:300px;max-width:80vw;height:auto;display:block}
+.spc-logo-spotcast{width:260px;max-width:70vw;height:auto;display:block}
 .spc-logo-theatre{width:200px;max-width:55vw;height:auto;display:block}
 .spc-kicker{display:inline-block;background:var(--spc-yellow);color:var(--spc-ink);font-weight:700;border-radius:999px;padding:6px 18px;margin-bottom:16px;font-size:16px}
 
-/* Spotcast logo animation */
-.spc-beam{transform-origin:50% 0;animation:spc-sweep 6s ease-in-out infinite}
-.spc-bar{transform-box:fill-box;transform-origin:50% 100%;animation:spc-eq 1.2s ease-in-out infinite}
-.spc-bar:nth-of-type(2){animation-delay:.15s}.spc-bar:nth-of-type(3){animation-delay:.3s}
-.spc-bar:nth-of-type(4){animation-delay:.45s}.spc-bar:nth-of-type(5){animation-delay:.6s}
-.spc-dot{transform-box:fill-box;transform-origin:center;animation:spc-pulse 3s ease-in-out infinite}
-@keyframes spc-sweep{0%,100%{transform:rotate(-14deg);opacity:.55}50%{transform:rotate(14deg);opacity:.9}}
-@keyframes spc-eq{0%,100%{transform:scaleY(.35)}50%{transform:scaleY(1)}}
-@keyframes spc-pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
+/* Spotcast logo (original artwork, recolored to the theatre's palette) */
+.spc-v-dark .spc-ring,.spc-v-dark .spc-tdot{fill:var(--spc-yellow)}
+.spc-v-dark .spc-disc,.spc-v-dark .spc-mic,.spc-v-dark .spc-word{fill:#fff}
+.spc-v-dark .spc-lens{fill:#111}.spc-v-dark .spc-tag{fill:#d9d9d9}
+.spc-v-dark .spc-waves{stroke:var(--spc-yellow)}
+.spc-v-light .spc-ring,.spc-v-light .spc-tdot{fill:var(--spc-yellow)}
+.spc-v-light .spc-disc,.spc-v-light .spc-mic,.spc-v-light .spc-word{fill:#111}
+.spc-v-light .spc-lens{fill:#fff}.spc-v-light .spc-tag{fill:#333}
+.spc-v-light .spc-waves{stroke:#e0a800}
+.spc-ring,.spc-lens{transform-box:view-box}
+.spc-ring{transform-origin:260.65px 80.25px;animation:spc-breathe 3.6s ease-in-out infinite}
+.spc-lens{transform-origin:260.65px 80.8px;animation:spc-lens 3.6s ease-in-out infinite}
+.spc-waves path{opacity:0;animation:spc-wave 2.4s ease-out infinite}
+.spc-waves .spc-w2{animation-delay:.3s}.spc-waves .spc-w3{animation-delay:.6s}
+.spc-tdot{animation:spc-blink 2.4s ease-in-out infinite}
+@keyframes spc-breathe{0%,100%{transform:scale(1) rotate(0)}50%{transform:scale(1.04) rotate(-6deg)}}
+@keyframes spc-lens{0%,100%{transform:scale(1)}50%{transform:scale(1.35)}}
+@keyframes spc-wave{0%{opacity:0}30%{opacity:1}100%{opacity:0}}
+@keyframes spc-blink{0%,100%{opacity:1}50%{opacity:.25}}
+.spc-contact-logo .spc-logo-spotcast{width:190px;margin:0 auto 4px}
 /* Theatre logo: gentle spotlight glow */
 .spc-theatre-wrap{position:relative;display:inline-block}
 .spc-theatre-wrap::before{content:"";position:absolute;inset:-18%;border-radius:50%;background:radial-gradient(circle,rgba(254,200,49,.35),rgba(254,200,49,0) 65%);animation:spc-glow 4s ease-in-out infinite;pointer-events:none}
@@ -35,7 +46,7 @@ div.spc{background:#fff}
 .spc-reveal{animation:spc-in .9s ease-out both}
 .spc-reveal.d2{animation-delay:.25s}.spc-reveal.d3{animation-delay:.5s}
 @keyframes spc-in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
-@media (prefers-reduced-motion:reduce){.spc-beam,.spc-bar,.spc-dot,.spc-theatre-wrap::before,.spc-reveal{animation:none!important}}
+@media (prefers-reduced-motion:reduce){.spc-ring,.spc-lens,.spc-waves path,.spc-tdot,.spc-theatre-wrap::before,.spc-reveal{animation:none!important}}
 
 /* About the theatre */
 .spc-about{background:var(--spc-soft)}
@@ -82,5 +93,5 @@ div.spc{background:#fff}
 @media(max-width:767px){
   .spc h2{font-size:25px}.spc .spc-inner{padding:46px 18px}
   .spc-about .spc-cols,.spc-set .spc-cols{grid-template-columns:1fr}
-  .spc-logos{gap:22px}.spc-logo-spotcast{width:240px}.spc-logo-theatre{width:160px}
+  .spc-logos{gap:22px}.spc-band .spc-logo-spotcast{width:210px}.spc-logo-theatre{width:160px}
 }
