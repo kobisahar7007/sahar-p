@@ -17,6 +17,7 @@ function esc(s) {
 function seoBlock(seo = {}) {
   const out = [];
   if (seo.description) out.push(`<meta name="description" content="${esc(seo.description)}">`);
+  if (seo.keywords) out.push(`<meta name="keywords" content="${esc(seo.keywords)}">`);
   if (seo.og) {
     const og = seo.og;
     out.push(`<meta property="og:type" content="${esc(og.type || 'website')}">`);

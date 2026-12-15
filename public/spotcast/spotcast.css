@@ -95,3 +95,20 @@ div.spc{background:#fff}
   .spc-about .spc-cols,.spc-set .spc-cols{grid-template-columns:1fr}
   .spc-logos{gap:22px}.spc-band .spc-logo-spotcast{width:210px}.spc-logo-theatre{width:160px}
 }
+
+/* Theatre yellow instead of the agency red, on this page only */
+.elementor-97{--e-global-color-98c2d3a:#FEC831;--e-global-color-accent:#FEC831}
+.elementor-97 .elementor-icon{color:#FEC831;border-color:#FEC831}
+.elementor-97 .elementor-icon svg{fill:#FEC831}
+.sahar-cta .btn{background:#FEC831;color:#111!important}
+.sahar-cta .btn.ghost{background:transparent;color:#fff!important;border-color:#FEC831}
+
+/* FAQ */
+.spc-faq{background:#fafafa}
+.spc-faq-item{background:#fff;border:1px solid #eee;border-right:4px solid var(--spc-yellow);border-radius:12px;margin:0 auto 12px;max-width:860px;overflow:hidden}
+.spc-faq-item summary{cursor:pointer;list-style:none;padding:18px 22px;font-weight:700;font-size:19px;color:var(--spc-ink);position:relative;padding-left:48px}
+.spc-faq-item summary::-webkit-details-marker{display:none}
+.spc-faq-item summary::after{content:"+";position:absolute;left:20px;top:50%;transform:translateY(-50%);font-size:24px;color:#c99a00;transition:transform .2s}
+.spc-faq-item[open] summary::after{transform:translateY(-50%) rotate(45deg)}
+.spc-faq-item summary:focus-visible{outline:3px solid var(--spc-yellow);outline-offset:-3px}
+.spc-faq-item p{padding:0 22px 18px;margin:0;color:#444}
