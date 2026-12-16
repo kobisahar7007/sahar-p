@@ -173,3 +173,14 @@ main:focus { outline: none; }
     font-size: max(17px, 1em) !important;
   }
 }
+
+/* Mobile: image carousels (RTL swiper) pushed the page sideways, so phones
+   opened on a black, empty screen. Never let the page scroll horizontally. */
+html,
+body {
+  overflow-x: clip !important;
+}
+.elementor-image-carousel-wrapper,
+.elementor-main-swiper {
+  overflow: hidden !important;
+}
