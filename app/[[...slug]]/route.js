@@ -105,7 +105,7 @@ export async function GET(_request, { params }) {
 async function notFound() {
   try {
     const html = await readFile(path.join(PAGES_DIR, '_404.html'), 'utf8');
-    const page = applySEO(enhanceHtml(html, { title: 'הדף לא נמצא' }), { title: 'הדף לא נמצא – סהר פרסום' })
+    const page = applySEO(enhanceHtml(html, { title: 'הדף לא נמצא' }), { title: 'הדף לא נמצא - סהר פרסום ותקשורת' })
       .replace(/<meta name='robots'[^>]*>/, '<meta name="robots" content="noindex">');
     return new Response(page, {
       status: 404,
