@@ -186,3 +186,6 @@ body {
 .elementor-main-swiper {
   overflow: hidden !important;
 }
+
+/* New br7news wide logos inside the old square logo carousel */
+img.swiper-slide-image[src*="br7-logo-"] { aspect-ratio: 917 / 930; object-fit: contain; padding: 0 10%; box-sizing: border-box; }
