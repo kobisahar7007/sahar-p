@@ -85,6 +85,8 @@ export async function generateStaticParams() {
   return paths.map((p) => ({ slug: p === '/' ? [] : p.split('/').filter(Boolean) }));
 }
 
+const GONE_PREFIXES = ['/opticam'];
+
 export async function GET(_request, { params }) {
   const slug = (params.slug || []).map((s) => {
     try {
@@ -94,6 +96,10 @@ export async function GET(_request, { params }) {
     }
   });
   const pathname = slug.length === 0 ? '/' : '/' + slug.join('/');
+  // Foreign URLs that were never ours (e.g. /opticam/...) answer 410 Gone so Google drops them.
+  if (GONE_PREFIXES.some((p) => pathname === p || pathname.startsWith(p + '/'))) {
+    return notFound(410);
+  }
   const file = await getPageFile(pathname);
   if (!file) {
     return notFound();
@@ -114,16 +120,16 @@ export async function GET(_request, { params }) {
   });
 }
 
-async function notFound() {
+async function notFound(status = 404) {
   try {
     const html = await readFile(path.join(PAGES_DIR, '_404.html'), 'utf8');
     const page = applySEO(enhanceHtml(html, { title: 'הדף לא נמצא' }), { title: 'הדף לא נמצא - סהר פרסום ותקשורת' })
       .replace(/<meta name=['"]robots['"][^>]*>/, '<meta name="robots" content="noindex">');
     return new Response(page, {
-      status: 404,
+      status,
       headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'public, max-age=0, s-maxage=3600' },
     });
   } catch {
-    return new Response('Not Found', { status: 404 });
+    return new Response('Not Found', { status });
   }
 }
