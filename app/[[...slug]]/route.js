@@ -105,7 +105,8 @@ export async function GET(_request, { params }) {
     extra = await readFile(path.join(ROOT, 'content', 'extra', file), 'utf8');
   } catch {}
   const page = enhanceHtml(html, { title: seo.title, extra, schema: seo.schema });
-  return new Response(applySEO(page, seo, extra, pathname), {
+  // FAQ markup can live in the added content or, for new articles, in the page itself.
+  return new Response(applySEO(page, seo, extra || html, pathname), {
     headers: {
       'content-type': 'text/html; charset=utf-8',
       'cache-control': 'public, max-age=0, s-maxage=86400',

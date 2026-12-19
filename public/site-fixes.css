@@ -218,3 +218,13 @@ img.swiper-slide-image[src*="br7-logo-"] { aspect-ratio: 917 / 930; object-fit: 
   .sahar-more .sahar-doc h2 { font-size: 26px; }
   .sahar-more .sahar-doc table { display: block; overflow-x: auto; }
 }
+.sahar-article { background: transparent !important; max-width: 820px; font-size: 20px; line-height: 1.75; }
+.sahar-article .sahar-byline { text-align: right; margin: -12px 0 22px; }
+.sahar-article__cover { display: block; width: 100%; height: auto; border-radius: 6px; margin: 0 0 28px; }
+.sahar-article h2 { font-size: 30px; margin: 40px 0 14px; }
+.sahar-article h3 { font-size: 23px; margin: 26px 0 8px; color: #fff; font-weight: 700; }
+.sahar-article p { margin: 0 0 16px; }
+.sahar-article li { margin-bottom: 8px; }
+.sahar-article strong { color: #fff; }
+@media (max-width: 767px) { .sahar-article { font-size: 19px; } .sahar-article h1 { font-size: 30px; } .sahar-article h2 { font-size: 26px; } }
+.elementor-post__thumbnail img[src^="/covers/"] { object-fit: contain !important; background: #0d0d0d; }
