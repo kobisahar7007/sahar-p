@@ -189,3 +189,32 @@ body {
 
 /* New br7news wide logos inside the old square logo carousel */
 img.swiper-slide-image[src*="br7-logo-"] { aspect-ratio: 917 / 930; object-fit: contain; padding: 0 10%; box-sizing: border-box; }
+
+/* Added in-depth content, byline and FAQ (content/extra) */
+.sahar-byline { margin: 10px 0 0; font-size: 17px; color: #cfcfcf; font-weight: 500; text-align: center; }
+.sahar-byline a { color: #fff; text-decoration: underline; text-underline-offset: 4px; }
+.sahar-more { background: #0d0d0d; border-top: 1px solid #2a2a2a; border-bottom: 1px solid #2a2a2a; margin: 32px 0; }
+.sahar-more .sahar-doc { max-width: 860px; font-size: 20px; line-height: 1.75; text-align: right; }
+.sahar-more .sahar-doc h2 { font-size: 30px; margin: 40px 0 14px; }
+.sahar-more .sahar-doc h2:first-child { margin-top: 0; }
+.sahar-more .sahar-doc h3 { font-size: 23px; margin: 28px 0 8px; color: #fff; font-weight: 700; }
+.sahar-more .sahar-doc p { margin: 0 0 16px; }
+.sahar-more .sahar-doc li { margin-bottom: 8px; }
+.sahar-more .sahar-doc strong { color: #fff; }
+.sahar-more .sahar-doc table { width: 100%; border-collapse: collapse; margin: 12px 0 24px; font-size: 18px; }
+.sahar-more .sahar-doc th, .sahar-more .sahar-doc td { border: 1px solid #333; padding: 10px 12px; text-align: right; vertical-align: top; color: #f1f1f1; }
+.sahar-more .sahar-doc th { background: #1a1a1a; color: #fff; }
+.sahar-faq { margin-top: 12px; border-top: 1px solid #333; }
+.sahar-faq__item { border-bottom: 1px solid #333; }
+.sahar-faq__item summary { cursor: pointer; padding: 18px 0; font-weight: 700; color: #fff; font-size: 21px; list-style: none; display: flex; justify-content: space-between; gap: 16px; }
+.sahar-faq__item summary::-webkit-details-marker { display: none; }
+.sahar-faq__item summary::after { content: "+"; color: #c11618; font-size: 26px; line-height: 1; flex: none; }
+.sahar-faq__item[open] summary::after { content: "-"; }
+.sahar-faq__item > div { padding: 0 0 18px; }
+.sahar-cta-box { margin-top: 28px; padding: 22px 24px; border: 1px solid #c11618; border-radius: 6px; }
+.sahar-cta-box p { margin: 0 0 12px; }
+@media (max-width: 767px) {
+  .sahar-more .sahar-doc { font-size: 19px; padding: 36px 18px 44px; }
+  .sahar-more .sahar-doc h2 { font-size: 26px; }
+  .sahar-more .sahar-doc table { display: block; overflow-x: auto; }
+}
