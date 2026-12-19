@@ -2,6 +2,7 @@ import { readFile } from 'fs/promises';
 import path from 'path';
 import { getPageSEO, getPageFile, getAllPaths } from '../../lib/cms.js';
 import { enhanceHtml } from '../../lib/enhance.js';
+import { buildSchema } from '../../lib/schema.js';
 
 const ROOT = process.cwd();
 const PAGES_DIR = path.join(ROOT, 'content', 'pages');
@@ -14,7 +15,7 @@ function esc(s) {
     .replace(/>/g, '&gt;');
 }
 
-function seoBlock(seo = {}) {
+function seoBlock(seo = {}, extra = '', pathname = '/') {
   const out = [];
   if (seo.description) out.push(`<meta name="description" content="${esc(seo.description)}">`);
   if (seo.keywords) out.push(`<meta name="keywords" content="${esc(seo.keywords)}">`);
@@ -34,8 +35,8 @@ function seoBlock(seo = {}) {
     if (seo.twitter.description) out.push(`<meta name="twitter:description" content="${esc(seo.twitter.description)}">`);
     if (seo.twitter.image) out.push(`<meta name="twitter:image" content="${esc(seo.twitter.image)}">`);
   }
-  if (seo.schema) {
-    out.push(`<script type="application/ld+json">${JSON.stringify(seo.schema)}</script>`);
+  for (const node of buildSchema(seo, extra, pathname)) {
+    out.push(`<script type="application/ld+json">${JSON.stringify(node).replace(/</g, '\\u003c')}</script>`);
   }
   return out.join('\n');
 }
@@ -53,8 +54,13 @@ function analyticsBlock() {
   return parts.join('\n');
 }
 
-function applySEO(html, seo = {}) {
+function applySEO(html, seo = {}, extra = '', pathname = '/') {
   html = html.replace(/<meta name="generator"[^>]*>\s*/g, '');
+  // Large image previews in Search and Discover.
+  const robots = '<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">';
+  html = /<meta name=['"]robots['"][^>]*>/.test(html)
+    ? html.replace(/<meta name=['"]robots['"][^>]*>/, robots)
+    : html.replace('</head>', robots + '\n</head>');
   if (seo.title) {
     const t = `<title>${esc(seo.title)}</title>`;
     html = /<title[^>]*>[\s\S]*?<\/title>/.test(html)
@@ -67,7 +73,7 @@ function applySEO(html, seo = {}) {
       ? html.replace(/<link[^>]*rel=["']canonical["'][^>]*>/, c)
       : html.replace('</head>', c + '\n</head>');
   }
-  const block = seoBlock(seo) + '\n' + analyticsBlock();
+  const block = seoBlock(seo, extra, pathname) + '\n' + analyticsBlock();
   if (block.trim()) html = html.replace('</head>', block + '\n</head>');
   return html;
 }
@@ -94,7 +100,12 @@ export async function GET(_request, { params }) {
   }
   const seo = (await getPageSEO(pathname)) || {};
   const html = await readFile(path.join(PAGES_DIR, file), 'utf8');
-  return new Response(applySEO(enhanceHtml(html, { title: seo.title }), seo), {
+  let extra = '';
+  try {
+    extra = await readFile(path.join(ROOT, 'content', 'extra', file), 'utf8');
+  } catch {}
+  const page = enhanceHtml(html, { title: seo.title, extra, schema: seo.schema });
+  return new Response(applySEO(page, seo, extra, pathname), {
     headers: {
       'content-type': 'text/html; charset=utf-8',
       'cache-control': 'public, max-age=0, s-maxage=86400',
@@ -106,7 +117,7 @@ async function notFound() {
   try {
     const html = await readFile(path.join(PAGES_DIR, '_404.html'), 'utf8');
     const page = applySEO(enhanceHtml(html, { title: 'הדף לא נמצא' }), { title: 'הדף לא נמצא - סהר פרסום ותקשורת' })
-      .replace(/<meta name='robots'[^>]*>/, '<meta name="robots" content="noindex">');
+      .replace(/<meta name=['"]robots['"][^>]*>/, '<meta name="robots" content="noindex">');
     return new Response(page, {
       status: 404,
       headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'public, max-age=0, s-maxage=3600' },
