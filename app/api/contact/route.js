@@ -53,7 +53,7 @@ export async function POST(request) {
   if (data && clean(data.hp)) return json({ ok: true });
 
   const ip = (request.headers.get('x-forwarded-for') || '').split(',')[0].trim() || 'unknown';
-  if (limited(ip)) return json({ error: 'נשלחו יותר מדי פניות. נסו שוב בעוד כמה דקות או התקשרו: 077-5439142' }, 429);
+  if (limited(ip)) return json({ error: 'נשלחו יותר מדי פניות. נסו שוב בעוד כמה דקות או התקשרו: 072-3946344' }, 429);
 
   const fields = Array.isArray(data?.fields) ? data.fields.slice(0, MAX_FIELDS) : [];
   const rows = fields
@@ -110,7 +110,7 @@ export async function POST(request) {
 
   // Fallback: keep the lead in the runtime log, and ask the visitor to call.
   console.log('[contact] LEAD', JSON.stringify({ when, page, rows }));
-  return json({ error: 'לא הצלחנו לשלוח את הטופס כרגע. אפשר להתקשר אלינו: 077-5439142' }, 502);
+  return json({ error: 'לא הצלחנו לשלוח את הטופס כרגע. אפשר להתקשר אלינו: 072-3946344' }, 502);
 }
 
 export function GET() {

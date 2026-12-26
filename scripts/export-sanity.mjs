@@ -24,7 +24,7 @@ docs.push({
   _id: 'settings',
   _type: 'settings',
   siteName: 'סהר פרסום ותקשורת',
-  phone: '077-5439142',
+  phone: '072-3946344',
   fax: '08-643-9142',
   email: 'kobi@sahar-p.co.il',
 });
