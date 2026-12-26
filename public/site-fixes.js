@@ -70,11 +70,11 @@
               window.gtag('event', 'generate_lead', { form_location: location.pathname });
             }
           } else {
-            setStatus(form, (res.body && res.body.error) || 'השליחה נכשלה. אפשר להתקשר אלינו: 077-5439142', false);
+            setStatus(form, (res.body && res.body.error) || 'השליחה נכשלה. אפשר להתקשר אלינו: 072-3946344', false);
           }
         })
         .catch(function () {
-          setStatus(form, 'השליחה נכשלה. אפשר להתקשר אלינו: 077-5439142', false);
+          setStatus(form, 'השליחה נכשלה. אפשר להתקשר אלינו: 072-3946344', false);
         })
         .then(function () {
           if (btn) btn.disabled = false;
